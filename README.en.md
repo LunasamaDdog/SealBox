@@ -199,3 +199,27 @@ Code is [MIT licensed](开源资料/LICENSE.txt) (replaceable).
 This tool protects private data of your own: the password and key file are your
 responsibility and cannot be recovered if lost; deletions are irreversible. Follow the
 laws that apply to you.
+Antivirus False Positives: Because encrypted files are pure high-entropy data (no magic numbers) and the tool includes an option to delete original files, it is highly likely to be flagged and blocked by security software as ransomware. Please evaluate the risks yourself and add it to your allowlist.
+
+Compliance & Disclaimer: Strictly prohibited for illegal purposes such as ransomware or data theft. Use at your own risk; the author assumes no responsibility for data loss or legal disputes.
+<details>
+<summary><b>⚠️ Click to view Security Warnings & Disclaimer (Must Read)</b></summary>
+<br>
+
+Licensed under the [MIT License](开源资料/LICENSE.txt) (replaceable). This tool is designed to protect the privacy of personal, legal data. By using this tool, you agree to the following terms:
+
+**1. Risk of Data Loss (Unrecoverable)**
+Passwords and keyfiles must be securely stored by the user. If the keyfile is lost or the password is forgotten, it is **cryptographically impossible** to recover the data. Operations that delete original files, such as using `--del`, are **irreversible**. Please ensure successful decryption testing before executing any deletion.
+
+**2. Antivirus False Positives (The "Double-Edged Sword")**
+*   **High-Entropy Characteristics**: Due to strong encryption and the deliberate removal of identifiable magic numbers, encrypted files appear as pure random, high-entropy data.
+*   **Behavioral Characteristics**: The tool involves batch reading, in-place encryption, and optional deletion of original files.
+*   **Warning**: These characteristics closely resemble the behavior of modern ransomware. Therefore, this tool is highly likely to be flagged as malware and blocked by Windows Defender, 360, Huorong, or enterprise EDR solutions. If this occurs, please evaluate the risk yourself and add an exception/allowlist. We are not responsible for interruptions caused by AV blocking.
+
+**3. Prohibition of Malicious Use**
+Strictly forbidden to use this tool for any activities that violate local laws and regulations (including but not limited to ransomware, data theft, maliciously hiding illegal content, etc.). The author assumes no liability for any direct or indirect losses, data damage, or legal disputes caused by the use of this tool.
+
+**4. Boundaries of Absolute Security Guarantees**
+Although this project has passed rigorous cryptographic self-tests and negative testing, there is no such thing as "zero vulnerabilities" in software engineering. Please maintain multiple backups for extremely important or unique data. The author is not responsible for data disasters caused by disk failure, system crashes, or unknown bugs.
+
+</details>
