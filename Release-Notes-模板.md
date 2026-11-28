@@ -1,4 +1,4 @@
-# SealBox v1.2.0 — 发布说明（可直接粘贴到 GitHub Release）
+# SealBox v1.2.0 — 发布说明
 
 > 附件：`SealBox-v1.2.0.zip`（完整文件夹）、`SealBox-v1.2.0.exe`（仅主程序）、`SHA256SUMS.txt`
 > 校验：`certutil -hashfile SealBox.exe SHA256`
