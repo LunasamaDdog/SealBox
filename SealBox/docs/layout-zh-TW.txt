@@ -1,0 +1,247 @@
+SealBox UI probe
+language          : zh-TW  (keys=168)
+language keys     : OK 三套文案键一致
+window client     : 1158x764
+forced scale      : 1.00
+device dpi        : 96
+title font        : 9.8 pt
+
+=== PAGE 0 : 加密檔案  (881x734) ===
+TableLayoutPanel  @0,0 881x734
+  TableLayoutPanel  @0,642 881x92
+    TableLayoutPanel  @551,642 330x92
+      TableLayoutPanel  @551,665 330x46
+        FlatButton  @711,665 170x46  "開始加密"
+    TableLayoutPanel  @0,642 541x92
+      Label  @2,684 539x26
+      Label  @2,658 539x26
+      ProgressDark  @0,646 541x8
+  Card  @0,298 881x334
+    TableLayoutPanel  @20,348 841x266
+      TableLayoutPanel  @20,570 841x44
+        Label  @285,570 555x24  "大小掩蓋 1 MB　·　密碼強度 600k"
+        CheckDark  @20,570 262x44
+      TableLayoutPanel  @20,496 831x74
+        TableLayoutPanel  @20,524 831x42
+          FlatButton  @765,524 86x42  "瀏覽"
+          UiText  @20,524 741x42
+            TextBox  @32,532 717x25
+        Label  @20,496 831x28  "輸出資料夾（留空 = 與來源檔案同資料夾）"
+      TableLayoutPanel  @20,422 831x74
+        TableLayoutPanel  @20,450 831x42
+          FlatButton  @765,450 86x42  "清除"
+          FlatButton  @679,450 86x42  "產生"
+          FlatButton  @593,450 86x42  "選擇"
+          UiText  @20,450 569x42
+            TextBox  @32,458 545x25
+        Label  @20,422 831x28  "金鑰檔案（選填：與密碼同時使用時兩者缺一不可）"
+      TableLayoutPanel  @20,348 841x74
+        TableLayoutPanel  @797,348 54x74
+          FlatButton  @797,376 54x42  "◉"
+        TableLayoutPanel  @204,348 583x74
+          TableLayoutPanel  @204,376 583x42
+            StrengthBar  @204,411 583x7
+            UiText  @204,376 583x32
+              TextBox  @216,379 559x25
+          Label  @204,348 583x28  "密碼（留空則只用金鑰檔案）"
+        TableLayoutPanel  @20,348 174x74
+          UiText  @20,376 174x42
+            TextBox  @32,384 150x25  ".dat"
+          Label  @20,348 174x28  "副檔名（可自訂）"
+  FileListCard  @0,87 881x201
+    TableLayoutPanel  @0,87 881x48
+      FlatButton  @745,95 124x32  "加入檔案"
+      FlatButton  @655,95 82x32  "清空"
+      Label  @89,87 566x48  "共 3 個檔案"
+      Label  @20,87 57x30  "檔案"
+    Panel  @0,135 881x1
+    Panel  @0,136 881x152
+      TableLayoutPanel  @0,136 881x132
+        FileRow  @0,224 881x44
+          FlatButton  @845,233 26x26  "✕"
+          Label  @681,224 150x44  "512 B"
+          Label  @46,224 625x44  "passwords.txt"
+        FileRow  @0,180 881x44
+          FlatButton  @845,189 26x26  "✕"
+          Label  @681,180 150x44  "70.0 MB"
+          Label  @46,180 625x44  "家庭录像 001.mkv"
+        FileRow  @0,136 881x44
+          FlatButton  @845,145 26x26  "✕"
+          Label  @681,136 150x44  "4.0 KB"
+          Label  @46,136 625x44  "2024 财务报表 备份.zip"
+  Panel  @0,0 881x83
+    Label  @2,47 877x24  "選擇一個或多個檔案（壓縮檔 / 影片 / 任意檔案），加密後會得到自訂副檔名的密文。"
+    Label  @2,2 877x45  "加密檔案"
+
+png: D:\deep\kaifa\SealBox\docs\preview-zh-TW\page0.png  colors=175 content=76.2%
+png: D:\deep\kaifa\SealBox\docs\preview-zh-TW\window.png  colors=234 content=97.5%
+
+=== PAGE 1 : 解密檔案  (881x734) ===
+TableLayoutPanel  @0,0 881x734
+  TableLayoutPanel  @0,642 881x92
+    TableLayoutPanel  @551,642 330x92
+      TableLayoutPanel  @551,665 330x46
+        FlatButton  @711,665 170x46  "開始解密"
+    TableLayoutPanel  @0,642 541x92
+      Label  @2,684 539x26
+      Label  @2,658 539x26  "提示：無法辨識為密匣密文（?）"
+      ProgressDark  @0,646 541x8
+  Card  @0,338 881x294
+    TableLayoutPanel  @20,388 841x226
+      TableLayoutPanel  @20,536 831x78
+        TableLayoutPanel  @20,564 831x46
+          FlatButton  @765,564 86x46  "瀏覽"
+          UiText  @20,564 741x46
+            TextBox  @32,574 717x25
+        Label  @20,536 831x28  "還原到資料夾（留空 = 與密文同資料夾）"
+      TableLayoutPanel  @20,462 831x74
+        TableLayoutPanel  @20,490 831x42
+          FlatButton  @765,490 86x42  "清除"
+          FlatButton  @679,490 86x42  "選擇"
+          UiText  @20,490 655x42
+            TextBox  @32,498 631x25
+        Label  @20,462 831x28  "金鑰檔案（選填）"
+      TableLayoutPanel  @20,388 841x74
+        TableLayoutPanel  @797,388 54x74
+          FlatButton  @797,416 54x42  "◉"
+        TableLayoutPanel  @20,388 767x74
+          UiText  @20,416 767x42
+            TextBox  @32,424 743x25
+          Label  @20,388 767x28  "密碼（若加密時用的是金鑰檔案則留空）"
+  FileListCard  @0,87 881x241
+    TableLayoutPanel  @0,87 881x48
+      FlatButton  @745,95 124x32  "加入檔案"
+      FlatButton  @655,95 82x32  "清空"
+      Label  @89,87 566x48  "共 3 個檔案"
+      Label  @20,87 57x30  "檔案"
+    Panel  @0,135 881x1
+    Panel  @0,136 881x192
+      TableLayoutPanel  @0,136 881x132
+        FileRow  @0,224 881x44
+          FlatButton  @845,233 26x26  "✕"
+          Label  @681,224 150x44  "512 B"
+          Label  @46,224 625x44  "passwords.txt"
+        FileRow  @0,180 881x44
+          FlatButton  @845,189 26x26  "✕"
+          Label  @681,180 150x44  "70.0 MB"
+          Label  @46,180 625x44  "家庭录像 001.mkv"
+        FileRow  @0,136 881x44
+          FlatButton  @845,145 26x26  "✕"
+          Label  @681,136 150x44  "4.0 KB"
+          Label  @46,136 625x44  "2024 财务报表 备份.zip"
+  Panel  @0,0 881x83
+    Label  @2,47 877x24  "選擇密文（副檔名不重要，任何副檔名都能辨識），用密碼或金鑰檔案還原原始檔案與檔名。"
+    Label  @2,2 877x45  "解密檔案"
+
+png: D:\deep\kaifa\SealBox\docs\preview-zh-TW\page1.png  colors=183 content=75.8%
+
+=== PAGE 2 : 金鑰檔案  (881x734) ===
+TableLayoutPanel  @0,0 881x734
+  Card  @0,583 881x151
+    Label  @20,635 841x81  "• 金鑰檔案遺失 = 資料永久無法復原，本程式沒有後門、找回或重設功能。  • 建議至少保存…"
+  Card  @0,375 881x198
+    Label  @20,501 660x26
+    FlatButton  @482,457 160x36  "選擇金鑰檔案"
+    UiText  @20,457 450x36
+      TextBox  @32,462 426x25
+    Label  @20,427 700x26  "選擇金鑰檔案後可檢視指紋（同一金鑰的指紋始終相同，可用來核對備份是否一致）"
+  Card  @0,87 881x278
+    FlatButton  @20,287 160x40  "產生並儲存"
+    UiText  @20,235 420x36
+      TextBox  @32,240 396x25
+    Label  @20,207 420x24  "備註名稱（只寫進金鑰檔案裡，方便辨識）"
+    Label  @20,141 640x58  "點下面的按鈕即可產生並儲存一個 .key 金鑰檔案。  同一個金鑰檔案可以加密任意多個檔案；…"
+  Panel  @0,0 881x83
+    Label  @2,47 877x24  "金鑰檔案是一串 256 位元隨機數，安全性高於記憶型密碼；可複製到 U 碟、雲端隨身攜帶。"
+    Label  @2,2 877x45  "金鑰檔案"
+
+png: D:\deep\kaifa\SealBox\docs\preview-zh-TW\page2.png  colors=163 content=29.6%
+
+=== PAGE 3 : 設定  (881x734) ===
+TableLayoutPanel  @0,0 881x734
+  Label  @2,702 879x32
+  Panel  @0,83 881x619
+    TableLayoutPanel  @0,83 855x1374
+      Card  @0,1281 855x164
+        TableLayoutPanel  @20,1331 815x96
+          TableLayoutPanel  @20,1377 815x50
+            FlatButton  @20,1383 162x38  "恢復預設設定"
+          Label  @23,1331 809x46  "版本 1.1.0　·　密文格式 v5"
+      Card  @0,805 855x464
+        TableLayoutPanel  @20,855 815x396
+          TableLayoutPanel  @20,1205 815x46
+            FlatButton  @20,1211 122x34  "恢復預設"
+          Label  @20,1177 815x26  "僅在程式視窗內有效；點「修改」後按下新的組合鍵，按 Esc 取消。"
+          TableLayoutPanel  @20,1135 815x40
+            HotkeyBox  @440,1139 395x32
+            Label  @20,1135 412x40  "開啟輸出位置"
+          TableLayoutPanel  @20,1095 815x40
+            HotkeyBox  @440,1099 395x32
+            Label  @20,1095 412x40  "切到「設定」"
+          TableLayoutPanel  @20,1055 815x40
+            HotkeyBox  @440,1059 395x32
+            Label  @20,1055 412x40  "切到「金鑰檔案」"
+          TableLayoutPanel  @20,1015 815x40
+            HotkeyBox  @440,1019 395x32
+            Label  @20,1015 412x40  "切到「解密檔案」"
+          TableLayoutPanel  @20,975 815x40
+            HotkeyBox  @440,979 395x32
+            Label  @20,975 412x40  "切到「加密檔案」"
+          TableLayoutPanel  @20,935 815x40
+            HotkeyBox  @440,939 395x32
+            Label  @20,935 412x40  "取消處理"
+          TableLayoutPanel  @20,895 815x40
+            HotkeyBox  @440,899 395x32
+            Label  @20,895 412x40  "開始處理"
+          TableLayoutPanel  @20,855 815x40
+            HotkeyBox  @440,859 395x32
+            Label  @20,855 412x40  "加入檔案"
+      Card  @0,595 855x198
+        TableLayoutPanel  @20,645 815x130
+          CheckDark  @23,744 809x28
+          CheckDark  @23,712 809x26
+          CheckDark  @23,680 809x26
+          CheckDark  @23,648 809x26
+      Card  @0,251 855x332
+        TableLayoutPanel  @20,301 815x264
+          Label  @20,519 815x44  "只影響密碼模式；金鑰檔案模式使用 HKDF，不受影響。  級距越大密文體積越整齊，但小檔案會…"
+          CheckDark  @23,488 809x26
+          TableLayoutPanel  @20,439 815x46
+            TableLayoutPanel  @440,443 395x38
+              Dropdown  @440,443 240x38
+            Label  @20,439 412x46  "密文檔案的時間戳記"
+          TableLayoutPanel  @20,393 815x46
+            TableLayoutPanel  @440,397 395x38
+              Dropdown  @440,397 240x38
+            Label  @20,393 412x46  "分塊大小（影響損壞復原粒度）"
+          TableLayoutPanel  @20,347 815x46
+            TableLayoutPanel  @440,351 395x38
+              Dropdown  @440,351 240x38
+            Label  @20,347 412x46  "大小掩蓋（填充級距）"
+          TableLayoutPanel  @20,301 815x46
+            TableLayoutPanel  @440,305 395x38
+              Dropdown  @440,305 240x38
+            Label  @20,301 412x46  "密碼強度（PBKDF2 迭代）"
+      Card  @0,83 855x156
+        TableLayoutPanel  @20,133 815x88
+          Label  @20,181 815x38  "切換後介面會立刻重建，目前的檔案清單會被清空。"
+          TableLayoutPanel  @20,133 815x46
+            Dropdown  @440,137 395x38
+            Label  @20,133 412x46  "介面語言"
+  Panel  @0,0 881x83
+    Label  @2,47 877x24  "語言、效能與行為的偏好設定。除語言外都會立即生效。"
+    Label  @2,2 877x45  "設定"
+
+png: D:\deep\kaifa\SealBox\docs\preview-zh-TW\page3.png  colors=148 content=83.5%
+
+=== PAGE 4 : 安全說明  (881x734) ===
+TableLayoutPanel  @0,0 881x734
+  Card  @0,87 881x647
+    TextBox  @20,105 841x611  "【加密演算法】    · 對稱加密：AES-256-CBC（NIST 標準，硬體加速，大檔案…"
+  Panel  @0,0 881x83
+    Label  @2,47 877x24  "演算法、檔案格式與使用建議"
+    Label  @2,2 877x45  "安全說明"
+
+png: D:\deep\kaifa\SealBox\docs\preview-zh-TW\page4.png  colors=84 content=54.6%
+
+problems: 0
