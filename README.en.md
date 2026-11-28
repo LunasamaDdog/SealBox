@@ -17,6 +17,7 @@
 
 ## What it is
 
+Take back your digital sovereignty. A pure, locally-run, textbook-secure encryption tool.
 Private files on a cloud drive, an external disk or a shared PC usually only need one
 thing: *someone else must not simply open them*. The usual answer (ZIP/RAR encryption)
 has two visible problems: a **fixed magic header** that any scanner or duplicate finder
