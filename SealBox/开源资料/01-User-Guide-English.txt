@@ -1,0 +1,229 @@
+========================================================================
+ SealBox — User Guide (English)
+ Version 1.3.0 · container format v6 (default) / v5
+========================================================================
+
+1. What it is
+------------------------------------------------------------------------
+SealBox is a small Windows tool for "file encryption + extension hiding".
+One EXE provides both a GUI and a command line. It solves these problems:
+
+  · private files on a cloud drive or USB disk that should not open casually;
+  · scanners and format-detection tools label encrypted archives immediately —
+    SealBox containers are not recognisable as such;
+  · you may not want an obvious ".encrypted" looking extension on the file.
+
+What it does NOT do: no full-disk encryption, no hidden volumes, no network,
+no sync, no password-recovery backdoor.
+
+2. Requirements and portability
+------------------------------------------------------------------------
+· Windows 10 22H2 / Windows 11 (the built-in .NET Framework 4.8 is all it needs).
+· Copy the whole SealBox folder anywhere — USB stick, external disk, another PC —
+  and double-click. No installer, no runtime download.
+· You may rename the EXE (e.g. to "notes.exe"); it still works.
+· No registry writes, no logs. The only config file is SealBox.ini next to the
+  EXE; delete it to return to defaults.
+
+3. Getting started in five minutes
+------------------------------------------------------------------------
+[Encrypt]
+ 1. Double-click SealBox.exe.
+ 2. Open the "Encrypt" page on the left.
+ 3. Drop files (archives, videos, anything) into the list, or click "Add files".
+    Dropping a whole folder expands it into individual files.
+ 4. "Output extension" is free-form: .dat .bak .bin .png or even no extension.
+    Default is .dat.
+ 5. Enter a long password (12+ characters, mixed case and symbols). A strength
+    bar shows the rating; a weak password triggers a second confirmation.
+ 6. A "key file" is optional: click "Create" to generate a .key file. You may
+    also use password AND key file together — then both are required.
+ 7. "Encryption method" can stay on its default, AES-256-GCM (see section 4).
+    Only switch to the classic method if an older SealBox must open the file.
+ 8. "Output folder" empty means "next to the source file".
+ 9. Click "Start encryption". Current file, speed and remaining time are shown.
+
+ Example: Family video.mp4 → Family video.mp4.dat
+
+[Decrypt]
+ 1. Open the "Decrypt" page.
+ 2. Drop the ciphertext in — the extension does not matter, the content decides.
+ 3. SealBox tells you whether this file needs a password, a key file, or both.
+ 4. Click "Start decryption": original name, content and modification time return.
+ 5. Default is strict mode: a damaged or truncated container fails immediately and
+    no partial file is produced.
+
+4. Encryption method (three choices)
+------------------------------------------------------------------------
+The Encrypt page has an "Encryption method" dropdown. Your choice is stored in
+SealBox.ini (suite=) beside the EXE and reused next time; on the command line it
+is --suite gcm|chacha|aes. In plain words, the three options are:
+
+· AES-256-GCM (default)
+    A modern "authenticated encryption" algorithm (NIST SP 800-38D), built on
+    Windows' own implementation with AES-NI hardware acceleration; encryption
+    and authentication happen in one pass. Containers it writes can only be
+    opened by SealBox 1.3.0 or later.
+
+· ChaCha20-Poly1305
+    Also authenticated encryption (RFC 8439), also one pass; it needs no AES
+    instructions from the CPU and is not affected by cache-timing analysis.
+    Likewise it needs SealBox 1.3.0 or later to open.
+
+· AES-256-CBC + HMAC-SHA256 (classic)
+    The previous chunked "encrypt then authenticate" pair. Containers it writes
+    can still be decrypted by any older SealBox build — pick it only when the
+    file has to be handed to an old copy of the program.
+
+Which one to pick:
+  · You only ever use the newest SealBox on your own PCs → keep the default GCM;
+  · the container must be opened on a PC that still runs an old SealBox.exe
+    → choose the classic method;
+  · the machine is old and has no AES hardware acceleration → ChaCha20-Poly1305
+    is usually the faster choice;
+  · unsure → just keep the default; the default is the safest option.
+
+Decryption never asks: SealBox detects the method from the ciphertext itself.
+Nothing needs migrating either — old containers still open, new ones open too.
+
+5. Why the extension does not matter
+------------------------------------------------------------------------
+A SealBox container carries no recognisable file signature (no PK for zip,
+no 37 7A for 7z, no Ra for RAR, no -F for BitLocker). Decryption inspects
+content, never the name. Therefore:
+
+  · renaming to .png / .txt / .mp4 / no extension still decrypts fine;
+  · conversely, renaming an unrelated file to .dat is not mistaken for a
+    container (you get "not recognised").
+
+Two dedicated self-test items cover this:
+  [PASS] 改错后缀（.png/.txt/无后缀/.mp4）仍可解密  (4/4)
+  [PASS] 头部不含明文版本/参数常量（无 0401 0100 模式）
+
+6. Key files
+------------------------------------------------------------------------
+· Create one from the Encrypt page ("Create") or the "Key files" page.
+· Content: 256 bits of true randomness (not derived from a password), which is
+  far stronger than any password a human can remember.
+· One .key can protect any number of files; one per purpose is good practice.
+· The fingerprint (e.g. 3F7A-C21D) lets you check that two backups are the same key.
+· Important: losing the key file means the data is gone forever. Keep at least
+  two copies, and do not store them beside the ciphertext.
+
+7. Settings
+------------------------------------------------------------------------
+Language
+  · 简体中文 / 繁體中文 / English / 日本語 — switching rebuilds the UI
+    immediately, no restart needed (the current file list is cleared).
+
+Performance & security
+  · KDF strength: 600k / 1.2M / 2.4M PBKDF2 iterations (stored in the container,
+    the decryptor adapts automatically).
+  · Size masking: off / 1 MB / 4 MB / 16 MB / power of two — rounds the container
+    size up so the real length is hidden.
+  · Chunk size: 64 KB – 2 MB (default 256 KB; smaller = finer partial recovery).
+  · Container timestamp: keep current / fixed 2020-01-01 / random.
+  · Restore the original modification time on decrypt (on by default).
+
+Behaviour
+  · Remember the last extension and output folder
+  · Remember the last encryption method you chose (that dropdown lives on the Encrypt page, not in Settings)
+  · Confirm before closing while a task runs
+  · Warn again for weak passwords
+  · Allow partial recovery of damaged containers (off by default: fail closed)
+
+Shortcuts (defaults; each is editable, conflicts are reported)
+  Ctrl+O add files   Ctrl+Enter start   Esc cancel
+  Ctrl+E open output folder   Ctrl+1..4 switch page
+
+8. Command line
+------------------------------------------------------------------------
+  SealBox.exe enc <files...> [--outdir DIR] [--ext .dat]
+                 [--suite gcm|chacha|aes]
+                 [--pass PW | --pass-stdin] [--key KEYFILE] [--iters N]
+                 [--pad none|1m|4m|16m|pow2] [--chunk 256k] [--time now|fixed|random] [--del]
+
+  SealBox.exe dec <files...> [--outdir DIR] [--pass PW | --pass-stdin] [--key KEYFILE]
+                 [--partial] [--no-time]
+
+  SealBox.exe genkey [PATH] [--label TEXT]
+  SealBox.exe info <files...>          show version / cipher suite / key type / chunks
+  SealBox.exe selftest [--report PATH]
+
+  --suite is the same choice as the "Encryption method" dropdown:
+  gcm (default) / chacha / aes (classic). There is no --suite on decryption:
+  the method is detected from the container, so it neither can nor must be given.
+
+Examples:
+  echo my-long-passphrase | SealBox.exe enc D:\data.zip --outdir D:\out --ext .dat --pass-stdin
+  SealBox.exe enc D:\data.zip --suite aes --pass-stdin < pass.txt
+  SealBox.exe dec D:\out\data.zip.dat --pass-stdin < pass.txt
+  SealBox.exe genkey D:\mykey.key
+
+Security note: --pass stays in the shell history. In scripts prefer
+--pass-stdin, or omit the option and type the password at the prompt.
+
+9. FAQ
+------------------------------------------------------------------------
+Q: I forgot the password. Any way back?
+A: No. There is no backdoor and no recovery channel. That is the cost of encryption.
+
+Q: Will encryption damage my original file?
+A: No. The source is opened read-only; the container is written to a temp file
+   and renamed, and temporary files are removed on failure.
+
+Q: How much bigger is the container?
+A: +72 bytes fixed (48-byte header + 24-byte field header), plus an
+   authentication tag per chunk: 16 bytes and no padding for the default
+   GCM / ChaCha20-Poly1305 methods, 32 bytes plus PKCS#7 padding for the
+   classic method. With size masking the size is rounded up to the chosen tier
+   (small files grow noticeably).
+
+Q: Can an old SealBox open a file encrypted with the new method?
+A: No. The default AES-256-GCM and ChaCha20-Poly1305 need version 1.3.0 or
+   later. If an old build must be able to open it, switch "Encryption method"
+   to AES-256-CBC + HMAC-SHA256 (or pass --suite aes) before encrypting.
+   The other direction is always fine: every old container opens in the new build.
+
+Q: I picked the wrong method — must I re-encrypt everything?
+A: Only if you need an old build to open the file. Old containers never need
+   migrating and new ones never need downgrading; both are readable.
+
+Q: Can I encrypt a folder?
+A: Yes — dropping a folder encrypts each file separately. For "one folder = one
+   container", zip it first and encrypt the zip.
+
+Q: Windows says "Windows protected your PC" when I run it after downloading.
+A: Right-click the EXE → Properties → check "Unblock" → OK. That is the normal
+   SmartScreen prompt for unsigned programs.
+
+Q: Do very long paths (>260 chars) work?
+A: Yes. The EXE declares longPathAware, which Windows 10 1607+ honours directly.
+
+Q: Will the UI blur or overlap on a high-DPI display?
+A: No. Every layout dimension derives from measured font height and the system
+   scale; verified at 100% / 125% / 150%.
+
+Q: Which interface languages are there?
+A: 简体中文 / 繁體中文 / English / 日本語. Pick one under Settings → Language;
+   the window rebuilds immediately, no restart required.
+
+10. Security notes (important)
+------------------------------------------------------------------------
+Protects against: someone plugging in your disk or opening a shared link and
+seeing nothing but random bytes; format/duplicate scanners not recognising the
+file; a wrong password yielding only one generic error message; a single changed
+byte in the container being reported by its authentication tag instead of
+decrypting into garbage.
+
+Does NOT protect against: brute force of a weak password (use a long passphrase
+or a key file); malware or a keylogger already running on your machine;
+filesystem leftovers (SSD deletes are not physical erasure, shadow copies,
+Recycle Bin, cloud version history); coercion (no hidden volumes, no fake
+passwords).
+
+11. Disclaimer
+------------------------------------------------------------------------
+This tool protects private data of your own. Keep your password and key file
+safe and remain responsible for your own data; follow the laws that apply to you.
+========================================================================

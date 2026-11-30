@@ -1,0 +1,251 @@
+SealBox UI probe
+language          : zh-CN  (keys=175)
+language keys     : OK 四套文案键一致
+window client     : 1158x764
+forced scale      : 1.00
+device dpi        : 96
+title font        : 9.8 pt
+
+=== PAGE 0 : 加密文件  (881x734) ===
+TableLayoutPanel  @0,0 881x734
+  TableLayoutPanel  @0,642 881x92
+    TableLayoutPanel  @551,642 330x92
+      TableLayoutPanel  @551,665 330x46
+        FlatButton  @711,665 170x46  "开始加密"
+    TableLayoutPanel  @0,642 541x92
+      Label  @2,684 539x26
+      Label  @2,658 539x26
+      ProgressDark  @0,646 541x8
+  Card  @0,224 881x408
+    TableLayoutPanel  @20,274 841x340
+      TableLayoutPanel  @20,570 841x44
+        Label  @285,570 555x24  "AES-256-GCM　·　大小掩盖 1 MB　·　口令强度 600k"
+        CheckDark  @20,570 262x44
+      TableLayoutPanel  @20,496 831x74
+        TableLayoutPanel  @20,524 831x42
+          Dropdown  @20,524 831x42
+        Label  @20,496 831x28  "加密方案（可选切换）"
+      TableLayoutPanel  @20,422 831x74
+        TableLayoutPanel  @20,450 831x42
+          FlatButton  @765,450 86x42  "浏览"
+          UiText  @20,450 741x42
+            TextBox  @32,458 717x25
+        Label  @20,422 831x28  "输出目录（留空 = 与源文件同目录）"
+      TableLayoutPanel  @20,348 831x74
+        TableLayoutPanel  @20,376 831x42
+          FlatButton  @765,376 86x42  "清除"
+          FlatButton  @679,376 86x42  "生成"
+          FlatButton  @593,376 86x42  "选择"
+          UiText  @20,376 569x42
+            TextBox  @32,384 545x25
+        Label  @20,348 831x28  "密钥文件（可选：与密码同时使用时两者缺一不可）"
+      TableLayoutPanel  @20,274 841x74
+        TableLayoutPanel  @797,274 54x74
+          FlatButton  @797,302 54x42  "◉"
+        TableLayoutPanel  @204,274 583x74
+          TableLayoutPanel  @204,302 583x42
+            StrengthBar  @204,337 583x7
+            UiText  @204,302 583x32
+              TextBox  @216,305 559x25
+          Label  @204,274 583x28  "密码（留空则只用密钥文件）"
+        TableLayoutPanel  @20,274 174x74
+          UiText  @20,302 174x42
+            TextBox  @32,310 150x25  ".dat"
+          Label  @20,274 174x28  "后缀（可自定义）"
+  FileListCard  @0,87 881x127
+    TableLayoutPanel  @0,87 881x48
+      FlatButton  @745,95 124x32  "添加文件"
+      FlatButton  @655,95 82x32  "清空"
+      Label  @89,87 566x48  "共 3 个文件"
+      Label  @20,87 57x30  "文件"
+    Panel  @0,135 881x1
+    Panel  @0,136 881x78
+      TableLayoutPanel  @0,136 855x132
+        FileRow  @0,224 855x44
+          FlatButton  @819,233 26x26  "✕"
+          Label  @655,224 150x44  "512 B"
+          Label  @46,224 599x44  "passwords.txt"
+        FileRow  @0,180 855x44
+          FlatButton  @819,189 26x26  "✕"
+          Label  @655,180 150x44  "70.0 MB"
+          Label  @46,180 599x44  "家庭录像 001.mkv"
+        FileRow  @0,136 855x44
+          FlatButton  @819,145 26x26  "✕"
+          Label  @655,136 150x44  "4.0 KB"
+          Label  @46,136 599x44  "2024 财务报表 备份.zip"
+  Panel  @0,0 881x83
+    Label  @2,47 877x24  "选择一个或多个文件（压缩包 / 视频 / 任意文件），加密后会得到一个自定义后缀的密文。"
+    Label  @2,2 877x45  "加密文件"
+
+png: docs\preview\page0.png  colors=165 content=76.1%
+png: docs\preview\window.png  colors=220 content=97.5%
+
+=== PAGE 1 : 解密文件  (881x734) ===
+TableLayoutPanel  @0,0 881x734
+  TableLayoutPanel  @0,642 881x92
+    TableLayoutPanel  @551,642 330x92
+      TableLayoutPanel  @551,665 330x46
+        FlatButton  @711,665 170x46  "开始解密"
+    TableLayoutPanel  @0,642 541x92
+      Label  @2,684 539x26
+      Label  @2,658 539x26  "提示：无法识别为密匣密文（?）"
+      ProgressDark  @0,646 541x8
+  Card  @0,338 881x294
+    TableLayoutPanel  @20,388 841x226
+      TableLayoutPanel  @20,536 831x78
+        TableLayoutPanel  @20,564 831x46
+          FlatButton  @765,564 86x46  "浏览"
+          UiText  @20,564 741x46
+            TextBox  @32,574 717x25
+        Label  @20,536 831x28  "还原到目录（留空 = 与密文同目录）"
+      TableLayoutPanel  @20,462 831x74
+        TableLayoutPanel  @20,490 831x42
+          FlatButton  @765,490 86x42  "清除"
+          FlatButton  @679,490 86x42  "选择"
+          UiText  @20,490 655x42
+            TextBox  @32,498 631x25
+        Label  @20,462 831x28  "密钥文件（可选）"
+      TableLayoutPanel  @20,388 841x74
+        TableLayoutPanel  @797,388 54x74
+          FlatButton  @797,416 54x42  "◉"
+        TableLayoutPanel  @20,388 767x74
+          UiText  @20,416 767x42
+            TextBox  @32,424 743x25
+          Label  @20,388 767x28  "密码（如果加密时用的是密钥文件则留空）"
+  FileListCard  @0,87 881x241
+    TableLayoutPanel  @0,87 881x48
+      FlatButton  @745,95 124x32  "添加文件"
+      FlatButton  @655,95 82x32  "清空"
+      Label  @89,87 566x48  "共 3 个文件"
+      Label  @20,87 57x30  "文件"
+    Panel  @0,135 881x1
+    Panel  @0,136 881x192
+      TableLayoutPanel  @0,136 881x132
+        FileRow  @0,224 881x44
+          FlatButton  @845,233 26x26  "✕"
+          Label  @681,224 150x44  "512 B"
+          Label  @46,224 625x44  "passwords.txt"
+        FileRow  @0,180 881x44
+          FlatButton  @845,189 26x26  "✕"
+          Label  @681,180 150x44  "70.0 MB"
+          Label  @46,180 625x44  "家庭录像 001.mkv"
+        FileRow  @0,136 881x44
+          FlatButton  @845,145 26x26  "✕"
+          Label  @681,136 150x44  "4.0 KB"
+          Label  @46,136 625x44  "2024 财务报表 备份.zip"
+  Panel  @0,0 881x83
+    Label  @2,47 877x24  "选择密文（后缀不重要，任何后缀都能识别），用密码或密钥文件还原原始文件与文件名。"
+    Label  @2,2 877x45  "解密文件"
+
+png: docs\preview\page1.png  colors=157 content=75.7%
+
+=== PAGE 2 : 密钥文件  (881x734) ===
+TableLayoutPanel  @0,0 881x734
+  Card  @0,583 881x151
+    Label  @20,635 841x81  "• 密钥文件丢失 = 数据永久无法恢复，本程序没有后门、找回或重置功能。  • 建议至少保存…"
+  Card  @0,375 881x198
+    Label  @20,501 660x26
+    FlatButton  @482,457 160x36  "选择密钥文件"
+    UiText  @20,457 450x36
+      TextBox  @32,462 426x25
+    Label  @20,427 700x26  "选择密钥文件后可查看指纹（同一密钥的指纹始终相同，可用来核对备份是否一致）"
+  Card  @0,87 881x278
+    FlatButton  @20,287 160x40  "生成并保存"
+    UiText  @20,235 420x36
+      TextBox  @32,240 396x25
+    Label  @20,207 420x24  "备注名（只写进密钥文件里，方便识别）"
+    Label  @20,141 640x58  "点下面的按钮即可生成并保存一个 .key 密钥文件。  同一个密钥文件可以加密任意多个文件；…"
+  Panel  @0,0 881x83
+    Label  @2,47 877x24  "密钥文件是一串 256 位随机数，安全性高于记忆型密码；可以复制到 U 盘、云盘随身携带。"
+    Label  @2,2 877x45  "密钥文件"
+
+png: docs\preview\page2.png  colors=134 content=29.1%
+
+=== PAGE 3 : 设置  (881x734) ===
+TableLayoutPanel  @0,0 881x734
+  Label  @2,702 879x32
+  Panel  @0,83 881x619
+    TableLayoutPanel  @0,83 855x1374
+      Card  @0,1281 855x164
+        TableLayoutPanel  @20,1331 815x96
+          TableLayoutPanel  @20,1377 815x50
+            FlatButton  @20,1383 162x38  "恢复默认设置"
+          Label  @23,1331 809x46  "版本 1.3.0　·　密文格式 v6"
+      Card  @0,805 855x464
+        TableLayoutPanel  @20,855 815x396
+          TableLayoutPanel  @20,1205 815x46
+            FlatButton  @20,1211 122x34  "恢复默认"
+          Label  @20,1177 815x26  "仅在程序窗口内有效；点「修改」后按下新的组合键，按 Esc 取消。"
+          TableLayoutPanel  @20,1135 815x40
+            HotkeyBox  @440,1139 395x32
+            Label  @20,1135 412x40  "打开输出位置"
+          TableLayoutPanel  @20,1095 815x40
+            HotkeyBox  @440,1099 395x32
+            Label  @20,1095 412x40  "切到「设置」"
+          TableLayoutPanel  @20,1055 815x40
+            HotkeyBox  @440,1059 395x32
+            Label  @20,1055 412x40  "切到「密钥文件」"
+          TableLayoutPanel  @20,1015 815x40
+            HotkeyBox  @440,1019 395x32
+            Label  @20,1015 412x40  "切到「解密文件」"
+          TableLayoutPanel  @20,975 815x40
+            HotkeyBox  @440,979 395x32
+            Label  @20,975 412x40  "切到「加密文件」"
+          TableLayoutPanel  @20,935 815x40
+            HotkeyBox  @440,939 395x32
+            Label  @20,935 412x40  "取消处理"
+          TableLayoutPanel  @20,895 815x40
+            HotkeyBox  @440,899 395x32
+            Label  @20,895 412x40  "开始处理"
+          TableLayoutPanel  @20,855 815x40
+            HotkeyBox  @440,859 395x32
+            Label  @20,855 412x40  "添加文件"
+      Card  @0,595 855x198
+        TableLayoutPanel  @20,645 815x130
+          CheckDark  @23,744 809x28
+          CheckDark  @23,712 809x26
+          CheckDark  @23,680 809x26
+          CheckDark  @23,648 809x26
+      Card  @0,251 855x332
+        TableLayoutPanel  @20,301 815x264
+          Label  @20,519 815x44  "只影响密码模式；密钥文件模式使用 HKDF，不受影响。  档位越大，密文体积越整齐，但小文件…"
+          CheckDark  @23,488 809x26
+          TableLayoutPanel  @20,439 815x46
+            TableLayoutPanel  @440,443 395x38
+              Dropdown  @440,443 240x38
+            Label  @20,439 412x46  "密文文件的时间戳"
+          TableLayoutPanel  @20,393 815x46
+            TableLayoutPanel  @440,397 395x38
+              Dropdown  @440,397 240x38
+            Label  @20,393 412x46  "分块大小（影响损坏恢复粒度）"
+          TableLayoutPanel  @20,347 815x46
+            TableLayoutPanel  @440,351 395x38
+              Dropdown  @440,351 240x38
+            Label  @20,347 412x46  "大小掩盖（填充档位）"
+          TableLayoutPanel  @20,301 815x46
+            TableLayoutPanel  @440,305 395x38
+              Dropdown  @440,305 240x38
+            Label  @20,301 412x46  "口令强度（PBKDF2 迭代）"
+      Card  @0,83 855x156
+        TableLayoutPanel  @20,133 815x88
+          Label  @20,181 815x38  "切换后界面会立刻重建，当前文件列表会被清空。"
+          TableLayoutPanel  @20,133 815x46
+            Dropdown  @440,137 395x38
+            Label  @20,133 412x46  "界面语言"
+  Panel  @0,0 881x83
+    Label  @2,47 877x24  "语言、性能和行为的偏好设置。除语言外都会立即生效。"
+    Label  @2,2 877x45  "设置"
+
+png: docs\preview\page3.png  colors=135 content=83.4%
+
+=== PAGE 4 : 安全说明  (881x734) ===
+TableLayoutPanel  @0,0 881x734
+  Card  @0,87 881x647
+    TextBox  @20,105 841x611  "【加密算法（三选一，随时可切换）】    · AES-256-GCM：现代 AEAD（NIS…"
+  Panel  @0,0 881x83
+    Label  @2,47 877x24  "算法、文件格式与使用建议"
+    Label  @2,2 877x45  "安全说明"
+
+png: docs\preview\page4.png  colors=70 content=54.4%
+
+problems: 0

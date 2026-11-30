@@ -1,0 +1,251 @@
+SealBox UI probe
+language          : ja-JP  (keys=175)
+language keys     : OK 四套文案键一致
+window client     : 1158x764
+forced scale      : 1.00
+device dpi        : 96
+title font        : 9.8 pt
+
+=== PAGE 0 : ファイルを暗号化  (881x734) ===
+TableLayoutPanel  @0,0 881x734
+  TableLayoutPanel  @0,642 881x92
+    TableLayoutPanel  @541,642 340x92
+      TableLayoutPanel  @541,665 340x46
+        FlatButton  @701,665 180x46  "暗号化を開始"
+    TableLayoutPanel  @0,642 531x92
+      Label  @2,684 529x26
+      Label  @2,658 529x26
+      ProgressDark  @0,646 531x8
+  Card  @0,224 881x408
+    TableLayoutPanel  @20,274 841x340
+      TableLayoutPanel  @20,570 841x44
+        Label  @285,570 555x24  "AES-256-GCM　·　サイズ秘匿 1 MB　·　パスワード強度 600k"
+        CheckDark  @20,570 262x44
+      TableLayoutPanel  @20,496 831x74
+        TableLayoutPanel  @20,524 831x42
+          Dropdown  @20,524 831x42
+        Label  @20,496 831x28  "暗号化方式（切り替え可）"
+      TableLayoutPanel  @20,422 831x74
+        TableLayoutPanel  @20,450 831x42
+          FlatButton  @765,450 86x42  "参照"
+          UiText  @20,450 741x42
+            TextBox  @32,458 717x25
+        Label  @20,422 831x28  "出力先フォルダー（空欄 = 元ファイルと同じ場所）"
+      TableLayoutPanel  @20,348 831x74
+        TableLayoutPanel  @20,376 831x42
+          FlatButton  @765,376 86x42  "解除"
+          FlatButton  @679,376 86x42  "作成"
+          FlatButton  @593,376 86x42  "選択"
+          UiText  @20,376 569x42
+            TextBox  @32,384 545x25
+        Label  @20,348 831x28  "鍵ファイル（任意：パスワードと併用時は両方必須）"
+      TableLayoutPanel  @20,274 841x74
+        TableLayoutPanel  @797,274 54x74
+          FlatButton  @797,302 54x42  "◉"
+        TableLayoutPanel  @204,274 583x74
+          TableLayoutPanel  @204,302 583x42
+            StrengthBar  @204,337 583x7
+            UiText  @204,302 583x32
+              TextBox  @216,305 559x25
+          Label  @204,274 583x28  "パスワード（空欄なら鍵ファイルのみ使用）"
+        TableLayoutPanel  @20,274 174x74
+          UiText  @20,302 174x42
+            TextBox  @32,310 150x25  ".dat"
+          Label  @20,274 174x28  "拡張子"
+  FileListCard  @0,87 881x127
+    TableLayoutPanel  @0,87 881x48
+      FlatButton  @685,95 184x32  "ファイルを追加"
+      FlatButton  @575,95 102x32  "クリア"
+      Label  @133,87 442x48  "全 3 件"
+      Label  @20,87 101x30  "ファイル"
+    Panel  @0,135 881x1
+    Panel  @0,136 881x78
+      TableLayoutPanel  @0,136 855x132
+        FileRow  @0,224 855x44
+          FlatButton  @819,233 26x26  "✕"
+          Label  @655,224 150x44  "512 B"
+          Label  @46,224 599x44  "passwords.txt"
+        FileRow  @0,180 855x44
+          FlatButton  @819,189 26x26  "✕"
+          Label  @655,180 150x44  "70.0 MB"
+          Label  @46,180 599x44  "家庭录像 001.mkv"
+        FileRow  @0,136 855x44
+          FlatButton  @819,145 26x26  "✕"
+          Label  @655,136 150x44  "4.0 KB"
+          Label  @46,136 599x44  "2024 财务报表 备份.zip"
+  Panel  @0,0 881x83
+    Label  @2,47 877x24  "ファイル（書庫 / 動画 / 何でも）を選ぶと、好きな拡張子の暗号文になります。"
+    Label  @2,2 877x45  "ファイルを暗号化"
+
+png: docs\preview-ja-JP\page0.png  colors=177 content=76.2%
+png: docs\preview-ja-JP\window.png  colors=232 content=97.5%
+
+=== PAGE 1 : ファイルを復号  (881x734) ===
+TableLayoutPanel  @0,0 881x734
+  TableLayoutPanel  @0,642 881x92
+    TableLayoutPanel  @551,642 330x92
+      TableLayoutPanel  @551,665 330x46
+        FlatButton  @711,665 170x46  "復号を開始"
+    TableLayoutPanel  @0,642 541x92
+      Label  @2,684 539x26
+      Label  @2,658 539x26  "ヒント：密匣の暗号文として認識できません（?）"
+      ProgressDark  @0,646 541x8
+  Card  @0,338 881x294
+    TableLayoutPanel  @20,388 841x226
+      TableLayoutPanel  @20,536 831x78
+        TableLayoutPanel  @20,564 831x46
+          FlatButton  @765,564 86x46  "参照"
+          UiText  @20,564 741x46
+            TextBox  @32,574 717x25
+        Label  @20,536 831x28  "復元先フォルダー（空欄 = 暗号文と同じ場所）"
+      TableLayoutPanel  @20,462 831x74
+        TableLayoutPanel  @20,490 831x42
+          FlatButton  @765,490 86x42  "解除"
+          FlatButton  @679,490 86x42  "選択"
+          UiText  @20,490 655x42
+            TextBox  @32,498 631x25
+        Label  @20,462 831x28  "鍵ファイル（任意）"
+      TableLayoutPanel  @20,388 841x74
+        TableLayoutPanel  @797,388 54x74
+          FlatButton  @797,416 54x42  "◉"
+        TableLayoutPanel  @20,388 767x74
+          UiText  @20,416 767x42
+            TextBox  @32,424 743x25
+          Label  @20,388 767x28  "パスワード（鍵ファイルで暗号化した場合は空欄）"
+  FileListCard  @0,87 881x241
+    TableLayoutPanel  @0,87 881x48
+      FlatButton  @685,95 184x32  "ファイルを追加"
+      FlatButton  @575,95 102x32  "クリア"
+      Label  @133,87 442x48  "全 3 件"
+      Label  @20,87 101x30  "ファイル"
+    Panel  @0,135 881x1
+    Panel  @0,136 881x192
+      TableLayoutPanel  @0,136 881x132
+        FileRow  @0,224 881x44
+          FlatButton  @845,233 26x26  "✕"
+          Label  @681,224 150x44  "512 B"
+          Label  @46,224 625x44  "passwords.txt"
+        FileRow  @0,180 881x44
+          FlatButton  @845,189 26x26  "✕"
+          Label  @681,180 150x44  "70.0 MB"
+          Label  @46,180 625x44  "家庭录像 001.mkv"
+        FileRow  @0,136 881x44
+          FlatButton  @845,145 26x26  "✕"
+          Label  @681,136 150x44  "4.0 KB"
+          Label  @46,136 625x44  "2024 财务报表 备份.zip"
+  Panel  @0,0 881x83
+    Label  @2,47 877x24  "暗号文を選択（拡張子は自由）。パスワードまたは鍵ファイルで元のファイルを復元します。"
+    Label  @2,2 877x45  "ファイルを復号"
+
+png: docs\preview-ja-JP\page1.png  colors=163 content=75.5%
+
+=== PAGE 2 : 鍵ファイル  (881x734) ===
+TableLayoutPanel  @0,0 881x734
+  Card  @0,583 881x151
+    Label  @20,635 841x81  "• 鍵ファイルを失うとデータは永久に復元できません。裏口も再発行もありません。  • 少なく…"
+  Card  @0,375 881x198
+    Label  @20,501 660x26
+    FlatButton  @442,457 200x36  "鍵ファイルを選択"
+    UiText  @20,457 410x36
+      TextBox  @32,462 386x25
+    Label  @20,427 700x26  "鍵ファイルを選ぶと指紋を表示します（同じ鍵なら同じ指紋）。"
+  Card  @0,87 881x278
+    FlatButton  @20,287 160x40  "作成して保存"
+    UiText  @20,235 420x36
+      TextBox  @32,240 396x25
+    Label  @20,207 420x24  "ラベル（鍵ファイル内に記録され、識別に使います）"
+    Label  @20,141 640x58  "下のボタンで .key 鍵ファイルを作成して保存します。  1 つの鍵で多数のファイルを暗号…"
+  Panel  @0,0 881x83
+    Label  @2,47 877x24  "鍵ファイルは 256 ビットの乱数で、パスワードより強固です。"
+    Label  @2,2 877x45  "鍵ファイル"
+
+png: docs\preview-ja-JP\page2.png  colors=131 content=27.5%
+
+=== PAGE 3 : 設定  (881x734) ===
+TableLayoutPanel  @0,0 881x734
+  Label  @2,702 879x32
+  Panel  @0,83 881x619
+    TableLayoutPanel  @0,83 855x1374
+      Card  @0,1281 855x164
+        TableLayoutPanel  @20,1331 815x96
+          TableLayoutPanel  @20,1377 815x50
+            FlatButton  @20,1383 192x38  "既定の設定に戻す"
+          Label  @23,1331 809x46  "バージョン 1.3.0　·　暗号文形式 v6"
+      Card  @0,805 855x464
+        TableLayoutPanel  @20,855 815x396
+          TableLayoutPanel  @20,1205 815x46
+            FlatButton  @20,1211 132x34  "既定に戻す"
+          Label  @20,1177 815x26  "ウィンドウ内でのみ有効です。「変更」を押して新しいキーを押します。"
+          TableLayoutPanel  @20,1135 815x40
+            HotkeyBox  @440,1139 395x32
+            Label  @20,1135 412x40  "出力先を開く"
+          TableLayoutPanel  @20,1095 815x40
+            HotkeyBox  @440,1099 395x32
+            Label  @20,1095 412x40  "「設定」へ"
+          TableLayoutPanel  @20,1055 815x40
+            HotkeyBox  @440,1059 395x32
+            Label  @20,1055 412x40  "「鍵ファイル」へ"
+          TableLayoutPanel  @20,1015 815x40
+            HotkeyBox  @440,1019 395x32
+            Label  @20,1015 412x40  "「ファイルを復号」へ"
+          TableLayoutPanel  @20,975 815x40
+            HotkeyBox  @440,979 395x32
+            Label  @20,975 412x40  "「ファイルを暗号化」へ"
+          TableLayoutPanel  @20,935 815x40
+            HotkeyBox  @440,939 395x32
+            Label  @20,935 412x40  "処理を中止"
+          TableLayoutPanel  @20,895 815x40
+            HotkeyBox  @440,899 395x32
+            Label  @20,895 412x40  "処理を開始"
+          TableLayoutPanel  @20,855 815x40
+            HotkeyBox  @440,859 395x32
+            Label  @20,855 412x40  "ファイルを追加"
+      Card  @0,595 855x198
+        TableLayoutPanel  @20,645 815x130
+          CheckDark  @23,744 809x28
+          CheckDark  @23,712 809x26
+          CheckDark  @23,680 809x26
+          CheckDark  @23,648 809x26
+      Card  @0,251 855x332
+        TableLayoutPanel  @20,301 815x264
+          Label  @20,519 815x44  "パスワードモードのみに影響します。  単位が大きいほどサイズを隠せます。  小さいほど細かく…"
+          CheckDark  @23,488 809x26
+          TableLayoutPanel  @20,439 815x46
+            TableLayoutPanel  @440,443 395x38
+              Dropdown  @440,443 240x38
+            Label  @20,439 412x46  "暗号文ファイルのタイムスタンプ"
+          TableLayoutPanel  @20,393 815x46
+            TableLayoutPanel  @440,397 395x38
+              Dropdown  @440,397 240x38
+            Label  @20,393 412x46  "チャンクサイズ（破損時の復元粒度）"
+          TableLayoutPanel  @20,347 815x46
+            TableLayoutPanel  @440,351 395x38
+              Dropdown  @440,351 240x38
+            Label  @20,347 412x46  "サイズ秘匿（パディング段階）"
+          TableLayoutPanel  @20,301 815x46
+            TableLayoutPanel  @440,305 395x38
+              Dropdown  @440,305 240x38
+            Label  @20,301 412x46  "パスワード強度（PBKDF2 反復回数）"
+      Card  @0,83 855x156
+        TableLayoutPanel  @20,133 815x88
+          Label  @20,181 815x38  "切り替えると画面が再構築され、現在のファイル一覧はクリアされます。"
+          TableLayoutPanel  @20,133 815x46
+            Dropdown  @440,137 395x38
+            Label  @20,133 412x46  "表示言語"
+  Panel  @0,0 881x83
+    Label  @2,47 877x24  "言語、性能、動作の設定。言語以外はすぐに反映されます。"
+    Label  @2,2 877x45  "設定"
+
+png: docs\preview-ja-JP\page3.png  colors=138 content=83.4%
+
+=== PAGE 4 : セキュリティ  (881x734) ===
+TableLayoutPanel  @0,0 881x734
+  Card  @0,87 881x647
+    TextBox  @20,105 841x611  "【暗号化アルゴリズム（3 種類から選択、いつでも切り替え可）】    · AES-256-G…"
+  Panel  @0,0 881x83
+    Label  @2,47 877x24  "アルゴリズム、ファイル形式、利用のヒント"
+    Label  @2,2 877x45  "セキュリティについて"
+
+png: docs\preview-ja-JP\page4.png  colors=80 content=57.8%
+
+problems: 0

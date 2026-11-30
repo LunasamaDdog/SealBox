@@ -1,0 +1,273 @@
+========================================================================
+ SealBox — Project & Open Source Notes (English)
+ Version 1.3.0 · container format v6 (AEAD) / v5 (classic)
+ License: MIT (see LICENSE.txt)
+========================================================================
+
+1. What this project is
+------------------------------------------------------------------------
+Goal: a practical "file encryption + extension hiding + format-detection
+resistant" tool for an ordinary Windows PC, with zero installation, zero
+dependencies and full offline operation.
+
+Priority order (the rules used when making trade-offs):
+  1) Compatibility & portability — one EXE, only the built-in .NET Framework 4.8;
+     older containers must stay readable.
+  2) Cryptographic correctness — standard algorithms, standard test vectors,
+     exhaustive negative tests.
+  3) Privacy — no plaintext constants inside the container, filenames never
+     leak, size and timestamps can be masked.
+  4) Simple and auditable — no third-party libraries, no packers, no network.
+
+File-level encryption only. No full-disk encryption, no hidden volumes, no
+fake passwords.
+
+2. Folder layout
+------------------------------------------------------------------------
+SealBox\
+├─ SealBox.exe             main program (single file, ~200 KB)
+├─ 使用说明.txt             quick guide for end users (Chinese)
+├─ README.md               full technical documentation (incl. format spec)
+├─ SHA256SUMS.txt          SHA-256 of the current EXE
+├─ build.bat / build.ps1   rebuild (Roslyn preferred, in-box csc.exe fallback)
+├─ SealBox.ini             portable settings created at runtime (safe to delete)
+├─ src\                    source code
+│  ├─ Program.cs             entry point: no args = GUI, args = CLI
+│  ├─ app.ico / app.manifest icon; DPI awareness and longPathAware
+│  ├─ Properties\AssemblyInfo.cs  version + TargetFramework marker (required for long paths)
+│  ├─ Core\                  UI-independent core logic
+│  │  ├─ Crypto.cs             PBKDF2 / HKDF / HMAC / v4 domain-separated derivation
+│  │  ├─ CryptographicOperations.cs  constant-time compare (BCL lacks it on .NET Framework)
+│  │  ├─ CngAead.cs            Windows CNG AEAD wrapper (AES-256-GCM /
+│  │  │                        ChaCha20-Poly1305) + standard-vector self-test +
+│  │  │                        independent GHASH cross-check
+│  │  ├─ Container.cs          v6/v5 container: chunked encryption/decryption,
+│  │  │                        suite selection, masked parameter block, probing
+│  │  ├─ LegacyV2.cs           v2 reader (+ writer used by self-test)
+│  │  ├─ LegacyV3.cs           v3 / v4 writers (self-test only)
+│  │  ├─ BinUtil.cs            binary helpers, long-path normalisation, stream wrappers
+│  │  ├─ KeyFile.cs            key file read/write and fingerprint check
+│  │  ├─ NameUtil.cs           filename sanitising, collision handling, size formatting
+│  │  └─ Cli.cs                command line, built-in self-test, temp cleanup
+│  └─ Ui\                    WinForms UI, fully custom-painted dark theme
+│     ├─ Theme.cs / UiScale.cs / Widgets.cs / WidgetsExtra.cs
+│     ├─ L.cs / LangData.cs    i18n engine and four UI string sets
+│     ├─ AppSettings.cs        portable ini settings
+│     ├─ Pages.cs / PageSettings.cs / PagesInfo.cs / MainForm.cs
+│     └─ UiProbe.cs / UiFlowTest.cs  UI self-check and end-to-end check (dev tools)
+├─ tools\                  icon generator, ASCII UI preview scripts
+├─ docs\                   UI previews (4 languages) and self-test reports
+└─ 开源资料\                this folder: tutorials and project notes in 4 languages
+
+3. Cryptographic design
+------------------------------------------------------------------------
+   Ciphers     AES-256-GCM (default), ChaCha20-Poly1305, or the classic
+               AES-256-CBC + HMAC-SHA256; selectable in the UI
+   Integrity   one AEAD tag per chunk for the GCM / Poly1305 suites, or
+               HMAC-SHA256 per chunk with Encrypt-then-MAC and a separate key
+   Password    PBKDF2-HMAC-SHA256, 16-byte random salt, 600 000 rounds by default
+               (selectable 600k / 1.2M / 2.4M)
+   Key file    HKDF-SHA256 (the key file itself is a 256-bit CSPRNG secret)
+   Mixed mode  PBKDF2(password) → HMAC-mixed with the key file → HKDF
+   Randomness  Windows CSPRNG
+   Speed       PBKDF2 uses Windows CNG (bcrypt.dll); the managed implementation
+               is kept as a fallback and cross-checked against it
+
+Domain separation (since v4):
+  encKey = HKDF(ikm, salt, "SealBox/v4/enc", 32)
+  macKey = HKDF(ikm, salt, "SealBox/v4/mac", 32)
+  The two keys are compared in constant time; equality aborts (implementation self-check).
+
+Three selectable cipher suites:
+  Chosen on the encrypt page from the "Encryption method" dropdown, stored in
+  SealBox.ini as suite=gcm|chacha|aes, and settable on the command line with
+  --suite gcm|chacha|aes.
+
+  1) AES-256-GCM — DEFAULT. Modern AEAD (NIST SP 800-38D), implemented by
+     Windows CNG with AES-NI hardware acceleration; encryption and
+     authentication happen in a single pass. Writes v6 containers. Builds
+     1.2.0 and earlier cannot open v6 ciphertext.
+  2) ChaCha20-Poly1305 — Modern AEAD (RFC 8439). Needs no AES hardware
+     acceleration and resists cache-timing analysis. Writes v6 containers;
+     older builds cannot open them either.
+  3) AES-256-CBC + HMAC-SHA256 — the classic combination, Encrypt-then-MAC
+     per chunk. Writes v5 containers, so every earlier SealBox build can
+     still decrypt them.
+
+Why CNG by P/Invoke:
+  AEAD is reached through Windows CNG (bcrypt.dll) with P/Invoke:
+  BCryptOpenAlgorithmProvider, the ChainingModeGCM property and
+  BCRYPT_AUTHENTICATED_CIPHER_MODE_INFO. .NET Framework ships no AesGcm or
+  ChaCha20Poly1305 type (they arrived in .NET Core 3.0) and the project
+  forbids third-party libraries, so the platform primitive is called
+  directly. Nothing is hand-rolled for the actual cipher.
+
+Container v6 (AEAD suites, written by default — 48-byte header + body):
+  offset 0   16  random salt
+  offset 16  16  IV / nonce-prefix field
+  offset 32  16  parameter block (masked, see below)
+  offset 48  N   body: each chunk = ciphertext[clen] + authentication tag[16]
+
+  Parameter block plaintext (16 bytes):
+    [0] version = 6   [1] KDF mode 1/2/3   [2] flags (bit0 = size-padded)
+    [3] cipher suite (2 = AES-256-GCM, 3 = ChaCha20-Poly1305)
+    [4..7] PBKDF2 iterations (0 for key-file mode)
+    [8..11] chunk size          [12..15] chunk count
+  Mask (unchanged): mask = HKDF(salt || iv, salt, "SealBox/v5/hdr", 16);
+  the block is XOR-masked with it.
+
+  Chunks:
+    · ciphertext per chunk ≤ chunk size (default 256 KB); the ciphertext
+      length equals the plaintext length, because AEAD needs no padding
+    · nonce = first 4 bytes of the header IV field ‖ chunk index (8 bytes,
+      big-endian)
+    · AAD = header48 ‖ index(8) ‖ isLast(1) — the same semantics as the
+      classic HMAC input, so header and chunk position stay protected
+    · every chunk is authenticated independently; when the tag does not
+      match, no trusted plaintext is produced
+
+  Plaintext layout (inside the ciphertext, authenticated):
+    24-byte field header + filename (UTF-8) + random padding + file data
+
+Container v5 (classic method, unchanged — 48-byte header + chunked body):
+  offset 0   16  random salt
+  offset 16  16  first-chunk IV
+  offset 32  16  parameter block (masked, see below)
+  offset 48  N   body: each chunk = ciphertext[clen] + HMAC-SHA256[32]
+
+  Parameter block plaintext (16 bytes):
+    [0] version = 5   [1] KDF mode 1/2/3   [2] flags (bit0 = size-padded)   [3] 0
+    [4..7] PBKDF2 iterations  [8..11] chunk size  [12..15] chunk count
+  Mask: mask = HKDF(salt || iv, salt, "SealBox/v5/hdr", 16); the block is XOR-masked.
+
+  In v5 byte [3] is reserved and always 0, and the suite is always the classic
+  AES-CBC-HMAC, so the v5 parameter block is byte-for-byte unchanged and old
+  builds still read it.
+
+  Chunks:
+    · plaintext per chunk ≤ chunk size (default 256 KB), always PKCS#7 padded
+    · CBC chaining: IV of chunk i = last 16 bytes of chunk i-1 ciphertext
+    · tag = HMAC-SHA256(macKey, header48 ‖ index(8) ‖ isLast(1) ‖ ciphertext)
+    · decryption order: verify the tag first, decrypt only after it passes
+
+  Plaintext layout (same as v6):
+    24-byte field header + filename (UTF-8) + random padding + file data
+
+4. How "no magic / any extension" is achieved
+------------------------------------------------------------------------
+1) Of the 48 header bytes, 32 are random salt+IV and 16 are a masked parameter
+   block, so no constant that matches another format exists anywhere in the file.
+2) The program never looks at the extension: it unmasks the parameter block,
+   checks field consistency, then confirms with chunk 0's authentication tag
+   (HMAC for v5, AEAD tag for v6).
+3) Misdetection probability is negligible, and a misdetection can only fail at
+   verification — it cannot produce wrong plaintext.
+
+Measured:
+  · first 4 KB cover all 256 byte values, no ASCII magic
+  · encrypting the same file three times yields three different parameter blocks
+  · renaming to .png / .txt / no extension / .mp4: 4/4 decrypt successfully
+  · renaming an unrelated file to .dat: reported as "not recognised"
+
+5. Security properties and self-test coverage (audit checklist)
+------------------------------------------------------------------------
+ 1 HKDF domain separation (distinct info + inequality assertion)      PASS
+ 2 Constant-time comparison (single CryptographicOperations.FixedTimeEquals)  PASS
+ 3 HMAC covers version/params/salt/IV/ciphertext/padding length      PASS
+ 4 Verify HMAC before decrypt; failures produce no plaintext         PASS
+ 5 Random IV per file, authenticated                                 PASS
+ 6 PBKDF2: salt ≥16 bytes, 600k, HMAC-SHA256, params authenticated   PASS
+ 7 AES-256-CBC + PKCS#7, NIST SP 800-38A F.2.5 four-block vector     PASS
+ 8 HMAC-SHA256 RFC 4231 test cases 1/2/3, fixed 32-byte tag          PASS
+ 9 Key file: 256 bits from CSPRNG; unusable without the file         PASS
+10 Padding reversible and authenticated; overflow/negative/truncation fail uniformly  PASS
+11 Key and plaintext buffers zeroed; no plaintext temp files remain  PASS
+12 Negative tests: tamper salt / IV / version / KDF mode / flags / iterations /
+   chunk size / chunk count / tag, append, header-only — 11 cases all fail  PASS
+13 Every suite: round-trip, tamper detection (header / ciphertext /
+   tag / truncation) and wrong-password rejection                    PASS
+
+Suite test vectors (new in 1.3.0): AES-256-CBC uses NIST SP 800-38A F.2.5;
+AES-256-GCM uses GCM spec Test Case 2 (K=0^128, IV=0^96, P=0^128 → ciphertext
+0388dace60b6a392f328c2b971b2fe78, tag ab6e47d42cec13bdf53a67b21257bddf) and is
+additionally cross-checked against an independent software GHASH+CTR
+implementation built into the project (256-bit key, non-trivial nonce, 12-byte
+AAD, 137-byte message); ChaCha20-Poly1305 uses RFC 8439 §2.8.2; HMAC-SHA256
+uses RFC 4231 cases 1/2/3; HKDF-SHA256 uses RFC 5869 case 1.
+
+Note: .NET Framework has no System.Security.Cryptography.CryptographicOperations;
+this project ships an equivalent implementation of the same name and routes every
+comparison through it.
+
+6. Format compatibility
+------------------------------------------------------------------------
+  New encryption  v6 (AES-256-GCM / ChaCha20-Poly1305, the default) or
+                  v5 (classic AES-256-CBC + HMAC-SHA256)
+  Readable        v6 / v5 / v4 / v3 / v2 (the self-test regenerates each legacy format)
+  Version needs   v6 ciphertext needs SealBox 1.3.0 or later to open; v5 stays
+                  readable by 1.2.0 and earlier, which is why the classic method
+                  is still offered
+  Legacy deltas   v2: single-segment CBC, two passes; v3: chunked but keys not
+                  domain-separated and fixed-byte padding; v4: domain separation
+                  plus PKCS#7 but plaintext header parameters
+  Migration       no forced migration; to normalise to the current format simply
+                  decrypt and re-encrypt
+
+7. Build and self-test
+------------------------------------------------------------------------
+Build (Windows, offline):
+  build.bat
+  · prefers the Roslyn compiler shipped with the .NET SDK
+  · falls back to the in-box C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe
+  · output: SealBox.exe (single file) + SHA256SUMS.txt
+
+Self-test (run before every release):
+  SealBox.exe selftest                  core crypto, 95 checks
+  SealBox.exe flow                      UI end-to-end, 16 checks
+  SealBox.exe probe --png .\docs\preview     UI layout check (bounds, overlap, text fit)
+  SealBox.exe probe --scale 1.5               simulated 150% scaling
+  SealBox.exe probe --lang en-US              build the UI in English
+  SealBox.exe probe --lang ja-JP              build the UI in Japanese
+
+Current results: selftest 95/95, flow 16/16, probe 0 problems for
+Simplified/Traditional Chinese/English/Japanese × 100%/125%/150% — that is
+12 of 12 combinations of 4 languages and 3 scales.
+
+8. Extending the project
+------------------------------------------------------------------------
+· New UI strings: add the same key to all four dictionaries in src\Ui\LangData.cs;
+  probe verifies key parity across all four and reports MISMATCH on any gap.
+· New setting: add a field plus ini read/write in src\Ui\AppSettings.cs, a row in
+  src\Ui\PageSettings.cs, then read Settings where needed.
+· New cipher suite: add it to CipherSuite, to AppSettings, to the encrypt-page
+  dropdown, to Container.WriteParameters / Container.TryReadParameters, and to
+  the selftest matrix — while keeping the older read paths intact.
+· Never hardcode pixels in custom-painted controls — use UiScale.S(control, design).
+· Never position controls manually — use TableLayoutPanel rows/columns; probe checks
+  out-of-bounds and overlaps automatically.
+· Rules for every change: keep legacy formats readable; a new container format bumps
+  FormatVersion and keeps the old read path.
+
+9. Third-party components and licensing
+------------------------------------------------------------------------
+· Runtime dependency: Microsoft .NET Framework 4.8 only (bundled with Windows).
+· No third-party NuGet packages, DLLs, native libraries or packers.
+· The icon is generated by this project's tools\gen_icon.ps1.
+· This project's code is MIT licensed (see LICENSE.txt). You may replace the license
+  (GPL / Apache-2.0 etc.) but then update this file and the root README too.
+
+10. Contributing and security reports
+------------------------------------------------------------------------
+· General issues: open an issue with the Windows version, display scale, UI language
+  and reproduction steps.
+· Security issues: do not attach working exploit code or your real ciphertext in a
+  public issue. Contact the maintainer privately and allow a reasonable fix window.
+· Before sending a patch, make sure selftest / flow / probe are all green and legacy
+  containers still decrypt.
+
+11. Disclaimer
+------------------------------------------------------------------------
+This tool protects private data of your own. The password and key file are the user's
+responsibility and cannot be recovered if lost; deletions are irreversible. Follow the
+laws that apply to you.
+========================================================================
