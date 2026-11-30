@@ -1,0 +1,251 @@
+SealBox UI probe
+language          : en-US  (keys=175)
+language keys     : OK 四套文案键一致
+window client     : 1158x764
+forced scale      : 1.00
+device dpi        : 96
+title font        : 9.8 pt
+
+=== PAGE 0 : Encrypt  (881x734) ===
+TableLayoutPanel  @0,0 881x734
+  TableLayoutPanel  @0,642 881x92
+    TableLayoutPanel  @429,642 452x92
+      TableLayoutPanel  @429,665 452x46
+        FlatButton  @654,665 227x46  "Start encryption"
+    TableLayoutPanel  @0,642 419x92
+      Label  @2,684 417x26
+      Label  @2,658 417x26
+      ProgressDark  @0,646 419x8
+  Card  @0,224 881x408
+    TableLayoutPanel  @20,274 841x340
+      TableLayoutPanel  @20,570 841x44
+        Label  @285,570 555x24  "AES-256-GCM　·　Mask 1 MB　·　KDF 600k"
+        CheckDark  @20,570 262x44
+      TableLayoutPanel  @20,496 831x74
+        TableLayoutPanel  @20,524 831x42
+          Dropdown  @20,524 831x42
+        Label  @20,496 831x28  "Encryption method"
+      TableLayoutPanel  @20,422 831x74
+        TableLayoutPanel  @20,450 831x42
+          FlatButton  @735,450 116x42  "Browse"
+          UiText  @20,450 711x42
+            TextBox  @32,458 687x25
+        Label  @20,422 831x28  "Output folder (empty = next to the source file…"
+      TableLayoutPanel  @20,348 831x74
+        TableLayoutPanel  @20,376 831x42
+          FlatButton  @727,376 124x42  "Remove"
+          FlatButton  @620,376 107x42  "Create"
+          FlatButton  @503,376 117x42  "Choose"
+          UiText  @20,376 479x42
+            TextBox  @32,384 455x25
+        Label  @20,348 831x28  "Key file (optional; if combined with a passwor…"
+      TableLayoutPanel  @20,274 841x74
+        TableLayoutPanel  @797,274 54x74
+          FlatButton  @797,302 54x42  "◉"
+        TableLayoutPanel  @204,274 583x74
+          TableLayoutPanel  @204,302 583x42
+            StrengthBar  @204,337 583x7
+            UiText  @204,302 583x32
+              TextBox  @216,305 559x25
+          Label  @204,274 583x28  "Password (leave empty to use only a key file)"
+        TableLayoutPanel  @20,274 174x74
+          UiText  @20,302 174x42
+            TextBox  @32,310 150x25  ".dat"
+          Label  @20,274 174x28  "Output extension"
+  FileListCard  @0,87 881x127
+    TableLayoutPanel  @0,87 881x48
+      FlatButton  @742,95 127x32  "Add files"
+      FlatButton  @644,95 90x32  "Clear"
+      Label  @95,87 549x48  "3 file(s)"
+      Label  @20,87 63x30  "Files"
+    Panel  @0,135 881x1
+    Panel  @0,136 881x78
+      TableLayoutPanel  @0,136 855x132
+        FileRow  @0,224 855x44
+          FlatButton  @819,233 26x26  "✕"
+          Label  @655,224 150x44  "512 B"
+          Label  @46,224 599x44  "passwords.txt"
+        FileRow  @0,180 855x44
+          FlatButton  @819,189 26x26  "✕"
+          Label  @655,180 150x44  "70.0 MB"
+          Label  @46,180 599x44  "家庭录像 001.mkv"
+        FileRow  @0,136 855x44
+          FlatButton  @819,145 26x26  "✕"
+          Label  @655,136 150x44  "4.0 KB"
+          Label  @46,136 599x44  "2024 财务报表 备份.zip"
+  Panel  @0,0 881x83
+    Label  @2,47 877x24  "Pick files (archives, videos, anything); each …"
+    Label  @2,2 877x45  "Encrypt files"
+
+png: docs\preview-en-US\page0.png  colors=159 content=76.3%
+png: docs\preview-en-US\window.png  colors=212 content=97.5%
+
+=== PAGE 1 : Decrypt  (881x734) ===
+TableLayoutPanel  @0,0 881x734
+  TableLayoutPanel  @0,642 881x92
+    TableLayoutPanel  @429,642 452x92
+      TableLayoutPanel  @429,665 452x46
+        FlatButton  @654,665 227x46  "Start decryption"
+    TableLayoutPanel  @0,642 419x92
+      Label  @2,684 417x26
+      Label  @2,658 417x26  "Not a SealBox ciphertext (?)"
+      ProgressDark  @0,646 419x8
+  Card  @0,338 881x294
+    TableLayoutPanel  @20,388 841x226
+      TableLayoutPanel  @20,536 831x78
+        TableLayoutPanel  @20,564 831x46
+          FlatButton  @735,564 116x46  "Browse"
+          UiText  @20,564 711x46
+            TextBox  @32,574 687x25
+        Label  @20,536 831x28  "Restore to folder (empty = next to the ciphert…"
+      TableLayoutPanel  @20,462 831x74
+        TableLayoutPanel  @20,490 831x42
+          FlatButton  @727,490 124x42  "Remove"
+          FlatButton  @610,490 117x42  "Choose"
+          UiText  @20,490 586x42
+            TextBox  @32,498 562x25
+        Label  @20,462 831x28  "Key file (optional)"
+      TableLayoutPanel  @20,388 841x74
+        TableLayoutPanel  @797,388 54x74
+          FlatButton  @797,416 54x42  "◉"
+        TableLayoutPanel  @20,388 767x74
+          UiText  @20,416 767x42
+            TextBox  @32,424 743x25
+          Label  @20,388 767x28  "Password (leave empty if a key file was used)"
+  FileListCard  @0,87 881x241
+    TableLayoutPanel  @0,87 881x48
+      FlatButton  @742,95 127x32  "Add files"
+      FlatButton  @644,95 90x32  "Clear"
+      Label  @95,87 549x48  "3 file(s)"
+      Label  @20,87 63x30  "Files"
+    Panel  @0,135 881x1
+    Panel  @0,136 881x192
+      TableLayoutPanel  @0,136 881x132
+        FileRow  @0,224 881x44
+          FlatButton  @845,233 26x26  "✕"
+          Label  @681,224 150x44  "512 B"
+          Label  @46,224 625x44  "passwords.txt"
+        FileRow  @0,180 881x44
+          FlatButton  @845,189 26x26  "✕"
+          Label  @681,180 150x44  "70.0 MB"
+          Label  @46,180 625x44  "家庭录像 001.mkv"
+        FileRow  @0,136 881x44
+          FlatButton  @845,145 26x26  "✕"
+          Label  @681,136 150x44  "4.0 KB"
+          Label  @46,136 625x44  "2024 财务报表 备份.zip"
+  Panel  @0,0 881x83
+    Label  @2,47 877x24  "Pick ciphertext (any extension); a password or…"
+    Label  @2,2 877x45  "Decrypt files"
+
+png: docs\preview-en-US\page1.png  colors=137 content=75.5%
+
+=== PAGE 2 : Key files  (881x734) ===
+TableLayoutPanel  @0,0 881x734
+  Card  @0,583 881x151
+    Label  @20,635 841x81  "• Losing the key file means the data is gone f…"
+  Card  @0,375 881x198
+    Label  @20,501 660x26
+    FlatButton  @458,457 184x36  "Choose key file"
+    UiText  @20,457 426x36
+      TextBox  @32,462 402x25
+    Label  @20,427 700x26  "Choose a key file to see its fingerprint (same…"
+  Card  @0,87 881x278
+    FlatButton  @20,287 191x40  "Create and save"
+    UiText  @20,235 420x36
+      TextBox  @32,240 396x25
+    Label  @20,207 420x24  "Label (for your own reference)"
+    Label  @20,141 640x58  "Click below to create a .key file.  One key ca…"
+  Panel  @0,0 881x83
+    Label  @2,47 877x24  "A key file is a 256-bit random secret, stronge…"
+    Label  @2,2 877x45  "Key files"
+
+png: docs\preview-en-US\page2.png  colors=117 content=27.9%
+
+=== PAGE 3 : Settings  (881x734) ===
+TableLayoutPanel  @0,0 881x734
+  Label  @2,702 879x32
+  Panel  @0,83 881x619
+    TableLayoutPanel  @0,83 855x1374
+      Card  @0,1281 855x164
+        TableLayoutPanel  @20,1331 815x96
+          TableLayoutPanel  @20,1377 815x50
+            FlatButton  @20,1383 190x38  "Reset to defaults"
+          Label  @23,1331 809x46  "Version 1.3.0　·　Container v6"
+      Card  @0,805 855x464
+        TableLayoutPanel  @20,855 815x396
+          TableLayoutPanel  @20,1205 815x46
+            FlatButton  @20,1211 122x34  "Reset"
+          Label  @20,1177 815x26  "Active while the window is focused. Click “Cha…"
+          TableLayoutPanel  @20,1135 815x40
+            HotkeyBox  @440,1139 395x32
+            Label  @20,1135 412x40  "Open output folder"
+          TableLayoutPanel  @20,1095 815x40
+            HotkeyBox  @440,1099 395x32
+            Label  @20,1095 412x40  "Go to Settings"
+          TableLayoutPanel  @20,1055 815x40
+            HotkeyBox  @440,1059 395x32
+            Label  @20,1055 412x40  "Go to Key files"
+          TableLayoutPanel  @20,1015 815x40
+            HotkeyBox  @440,1019 395x32
+            Label  @20,1015 412x40  "Go to Decrypt"
+          TableLayoutPanel  @20,975 815x40
+            HotkeyBox  @440,979 395x32
+            Label  @20,975 412x40  "Go to Encrypt"
+          TableLayoutPanel  @20,935 815x40
+            HotkeyBox  @440,939 395x32
+            Label  @20,935 412x40  "Cancel"
+          TableLayoutPanel  @20,895 815x40
+            HotkeyBox  @440,899 395x32
+            Label  @20,895 412x40  "Start"
+          TableLayoutPanel  @20,855 815x40
+            HotkeyBox  @440,859 395x32
+            Label  @20,855 412x40  "Add files"
+      Card  @0,595 855x198
+        TableLayoutPanel  @20,645 815x130
+          CheckDark  @23,744 809x28
+          CheckDark  @23,712 809x26
+          CheckDark  @23,680 809x26
+          CheckDark  @23,648 809x26
+      Card  @0,251 855x332
+        TableLayoutPanel  @20,301 815x264
+          Label  @20,519 815x44  "Only affects password mode; key-file mode uses…"
+          CheckDark  @23,488 809x26
+          TableLayoutPanel  @20,439 815x46
+            TableLayoutPanel  @440,443 395x38
+              Dropdown  @440,443 240x38
+            Label  @20,439 412x46  "Timestamp of the ciphertext file"
+          TableLayoutPanel  @20,393 815x46
+            TableLayoutPanel  @440,397 395x38
+              Dropdown  @440,397 240x38
+            Label  @20,393 412x46  "Chunk size (recovery granularity)"
+          TableLayoutPanel  @20,347 815x46
+            TableLayoutPanel  @440,351 395x38
+              Dropdown  @440,351 240x38
+            Label  @20,347 412x46  "Size masking (tiers)"
+          TableLayoutPanel  @20,301 815x46
+            TableLayoutPanel  @440,305 395x38
+              Dropdown  @440,305 240x38
+            Label  @20,301 412x46  "KDF strength (PBKDF2)"
+      Card  @0,83 855x156
+        TableLayoutPanel  @20,133 815x88
+          Label  @20,181 815x38  "Switching rebuilds the interface; the current …"
+          TableLayoutPanel  @20,133 815x46
+            Dropdown  @440,137 395x38
+            Label  @20,133 412x46  "Interface language"
+  Panel  @0,0 881x83
+    Label  @2,47 877x24  "Language, performance and behaviour preference…"
+    Label  @2,2 877x45  "Settings"
+
+png: docs\preview-en-US\page3.png  colors=112 content=83.3%
+
+=== PAGE 4 : Security  (881x734) ===
+TableLayoutPanel  @0,0 881x734
+  Card  @0,87 881x647
+    TextBox  @20,105 841x611  "[Algorithms — pick one, switch any time]    · …"
+  Panel  @0,0 881x83
+    Label  @2,47 877x24  "Algorithms, file format and usage advice"
+    Label  @2,2 877x45  "Security notes"
+
+png: docs\preview-en-US\page4.png  colors=60 content=56.4%
+
+problems: 0
