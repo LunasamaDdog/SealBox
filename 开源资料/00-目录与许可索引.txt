@@ -1,0 +1,71 @@
+========================================================================
+ 密匣 SealBox —— 开源资料目录 / Open Source Documents Index
+ 版本 Version: 1.3.0    密文格式 Container format: v6（默认）/ v5
+========================================================================
+
+本目录（开源资料）是给"使用者"和"二次开发者/审计者"看的文本资料。
+本目录之外才是程序本体：..\SealBox.exe 与 ..\src 源码。
+
+This folder contains plain-text documents for end users and for
+developers / security reviewers. The program itself is one level up:
+..\SealBox.exe and ..\src.
+
+------------------------------------------------------------------------
+简体中文 —— 文件清单
+------------------------------------------------------------------------
+  00-目录与许可索引.txt      本文件
+  01-使用教程-zh-CN.txt      使用教程（加密方案/密钥文件/设置/命令行）
+  02-项目与开源说明-zh-CN.txt 项目结构、密码学设计、安全属性、构建与自检、贡献方式
+  LICENSE.txt                许可证（MIT；可自行替换）
+  CHANGELOG.txt              版本记录（v1.0 → v1.3）
+  SHA256SUMS.txt             与程序同目录的校验值副本
+
+  GitHub发布\                （子文件夹）GitHub 发布用的四语 README、发布清单、Release 说明模板
+    README.md                 简体中文主 README（GitHub 仓库首页直接显示）
+    README.zh-TW.md           繁體中文
+    README.en.md              English
+    README.ja.md              日本語
+    发布清单.txt               上传哪些文件、仓库设置、tag、发版前后检查表
+    Release-Notes-模板.md      GitHub Release 说明模板（中繁英日四段可直接粘贴）
+
+------------------------------------------------------------------------
+繁體中文 —— 檔案清單
+------------------------------------------------------------------------
+  01-使用教學-zh-TW.txt      使用教學（加密/解密/加密方案/金鑰檔案/設定/命令列）
+  02-專案與開源說明-zh-TW.txt
+  LICENSE.txt / CHANGELOG.txt / SHA256SUMS.txt 為共用檔案。
+
+------------------------------------------------------------------------
+English — File list
+------------------------------------------------------------------------
+  01-User-Guide-English.txt      User guide (encryption method, key files, CLI)
+  02-Project-and-OSS-English.txt
+  LICENSE.txt / CHANGELOG.txt / SHA256SUMS.txt are shared.
+
+------------------------------------------------------------------------
+日本語 —— ファイル一覧
+------------------------------------------------------------------------
+  01-ユーザーガイド-日本語.txt   ユーザーガイド（暗号化方式・鍵ファイル）
+  02-プロジェクトとオープンソース-日本語.txt
+  LICENSE.txt / CHANGELOG.txt / SHA256SUMS.txt は共通ファイルです。
+
+========================================================================
+ 一分钟摘要 / One-minute summary
+========================================================================
+· 单文件 EXE，双击即用；只依赖 Windows 自带的 .NET Framework 4.8。
+  Single EXE, double-click to run; only needs the built-in .NET Framework 4.8.
+· 三种加密方案可选：AES-256-GCM（默认）/ ChaCha20-Poly1305 / AES-256-CBC + HMAC-SHA256。
+  Three selectable cipher suites: AES-256-GCM (default) / ChaCha20-Poly1305 /
+  AES-256-CBC + HMAC-SHA256 (classic, for old builds).
+· 口令 PBKDF2-SHA256 60 万次起；AEAD 走 Windows CNG 原生实现，无第三方库。
+  PBKDF2-SHA256 from 600k rounds; AEAD via Windows CNG, no third-party libraries.
+· 密文头部 48 字节不含任何明文常量，与随机数据无法区分；后缀随便填，改错后缀也能解密。
+  The 48-byte header contains no plaintext constants; any extension works.
+· 新加密默认写 v6，经典方案写 v5；v2 / v3 / v4 / v5 / v6 全部可解密。
+  New containers default to v6, the classic method writes v5;
+  v2 / v3 / v4 / v5 / v6 are all readable.
+· 界面四种语言：简体中文 / 繁體中文 / English / 日本語，设置页即时切换、无需重启。
+  Four UI languages — Simplified Chinese, Traditional Chinese, English and
+  Japanese — switched instantly in Settings, no restart.
+
+========================================================================
